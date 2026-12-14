@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Book {{ court.sport }} | Playo Mini{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">ONE STEP CLOSER TO GAME TIME</span><h1>Book your court</h1><p>Choose your date and playing time.</p></div>
+<div class="booking-layout">
+  <section class="booking-form-card">
+    <form method="post" id="booking-form">
+      <label>Booking date<input type="date" name="booking_date" min="{{ min_date }}" value="{{ min_date }}" required></label>
+      <div class="form-row">
+        <label>Start time<input type="time" name="start_time" value="09:00" required></label>
+        <label>End time<input type="time" name="end_time" value="10:00" required></label>
+      </div>
+      <div class="payment-note"><span>🔒</span><div><b>Demo payment confirmation</b><small>No real payment is collected in this college project.</small></div></div>
+      <button class="btn btn-primary btn-wide" type="submit">Confirm booking →</button>
+    </form>
+  </section>
+  <aside class="booking-summary">
+    <div class="summary-art">🏸</div><span class="eyebrow">YOUR SELECTED COURT</span>
+    <h2>{{ court.venue_name }}</h2><p>{{ court.city }} · {{ court.sport }}</p>
+    <div class="summary-line"><span>Hourly price</span><b id="hourly-price" data-price="{{ court.price_per_hour }}">{{ court.price_per_hour|money }}</b></div>
+    <div class="summary-line"><span>Estimated total</span><b id="estimated-total">{{ court.price_per_hour|money }}</b></div>
+    <small class="muted">Final amount is calculated by the server from your selected duration.</small>
+  </aside>
+</div>
+{% endblock %}

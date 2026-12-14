@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | Playo Mini{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">MANAGE THE PLAY</span><h1>Admin dashboard</h1><p>Manage venue listings and keep an eye on bookings.</p><div class="admin-demo-warning">Demo admin page — authentication is not included. Do not expose this app publicly.</div></div>
+<div class="stats-grid">
+  <div class="stat-card"><small>TOTAL BOOKINGS</small><b>{{ stats.booking_count }}</b></div>
+  <div class="stat-card"><small>CONFIRMED REVENUE</small><b>{{ stats.revenue|money }}</b></div>
+  <div class="stat-card"><small>PLAYERS BOOKED</small><b>{{ stats.players }}</b></div>
+</div>
+<div class="admin-grid">
+  <section class="admin-panel"><h2>Add a venue</h2><form method="post" action="{{ url_for('add_venue') }}" class="stack-form"><label>Venue name<input name="name" required placeholder="e.g. City Sports Hub"></label><label>City<input name="city" required placeholder="e.g. Bengaluru"></label><button class="btn btn-primary">Add venue</button></form></section>
+  <section class="admin-panel"><h2>Add a court</h2><form method="post" action="{{ url_for('add_court') }}" class="stack-form"><label>Venue<select name="venue_id" required>{% for v in venues %}<option value="{{ v.venue_id }}">{{ v.name }} — {{ v.city }}</option>{% endfor %}</select></label><label>Sport<input name="sport" required placeholder="Badminton"></label><label>Price per hour (₹)<input name="price_per_hour" type="number" min="1" step="0.01" required></label><button class="btn btn-primary">Add court</button></form></section>
+</div>
+<section class="admin-panel table-panel"><h2>Venue revenue</h2><div class="table-scroll"><table><thead><tr><th>Venue</th><th>City</th><th>Total revenue</th></tr></thead><tbody>{% for r in revenue %}<tr><td>{{ r.venue_name }}</td><td>{{ r.city }}</td><td>{{ r.total_revenue|money }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="admin-panel table-panel"><h2>Recent bookings</h2><div class="table-scroll"><table><thead><tr><th>Player</th><th>Venue</th><th>Sport</th><th>Date</th><th>Time</th><th>Amount</th><th>Status</th></tr></thead><tbody>{% for b in bookings %}<tr><td>{{ b.player_name }}</td><td>{{ b.venue_name }}</td><td>{{ b.sport }}</td><td>{{ b.booking_date }}</td><td>{{ b.start_time }}–{{ b.end_time }}</td><td>{{ b.amount|money }}</td><td>{{ b.status }}</td></tr>{% else %}<tr><td colspan="7">No bookings yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Log in | Playo Mini{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="auth-icon">🎮</div><span class="eyebrow">GOOD TO SEE YOU</span><h1>Log in to Playo Mini</h1><p>Use the phone number you registered with.</p>
+<form method="post" class="stack-form"><label>Phone number<input name="phone" placeholder="Enter registered phone number" required maxlength="15"></label><button class="btn btn-primary btn-wide">Continue →</button></form>
+<p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+<p class="demo-hint">Demo player phone: <b>9876543210</b> (available after running seed.sql)</p></div></div>
+{% endblock %}

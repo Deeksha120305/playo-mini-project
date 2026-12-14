@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My bookings | Playo Mini{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">YOUR GAME PLAN</span><h1>My bookings</h1><p>All your upcoming and past court reservations in one place.</p></div>
+<div class="booking-history">
+{% for b in bookings %}
+<article class="history-card">
+  <div class="history-sport">{{ {'Badminton':'🏸','Football':'⚽','Basketball':'🏀','Tennis':'🎾'}.get(b.sport, '🏅') }}</div>
+  <div class="history-main"><span class="venue-location">{{ b.city }} · {{ b.sport }}</span><h3>{{ b.venue_name }}</h3><p>📅 {{ b.booking_date }} &nbsp; · &nbsp; ⏰ {{ b.start_time }} – {{ b.end_time }}</p></div>
+  <div class="history-side"><b>{{ b.amount|money }}</b><span class="status {{ b.status|lower }}">{{ b.status }}</span>
+  {% if b.status == 'Confirmed' and b.booking_date >= today %}<form method="post" action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}" onsubmit="return confirm('Cancel this booking?')"><button class="cancel-link">Cancel booking</button></form>{% endif %}</div>
+</article>
+{% else %}<div class="empty-state"><span>🗓️</span><h3>No bookings yet</h3><p>Your next game is waiting.</p><a class="btn btn-primary" href="{{ url_for('venues') }}">Find a court</a></div>{% endfor %}
+</div>
+{% endblock %}

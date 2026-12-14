@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Explore Courts | Playo Mini{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">DISCOVER YOUR NEXT GAME</span><h1>Explore courts</h1><p>Choose a venue and find a time that works for you.</p></section>
+<form class="filter-bar" method="get">
+  <label>City<select name="city"><option value="">All cities</option>{% for c in cities %}<option value="{{ c.city }}" {% if selected_city==c.city %}selected{% endif %}>{{ c.city }}</option>{% endfor %}</select></label>
+  <label>Sport<select name="sport"><option value="">All sports</option>{% for s in sports %}<option value="{{ s.sport }}" {% if selected_sport==s.sport %}selected{% endif %}>{{ s.sport }}</option>{% endfor %}</select></label>
+  <button class="btn btn-primary" type="submit">Apply filters</button><a class="btn btn-outline" href="{{ url_for('venues') }}">Reset</a>
+</form>
+<div class="results-note">{{ courts|length }} court option(s) found</div>
+<div class="court-list">
+{% for c in courts %}
+  <article class="court-result">
+    <div class="result-icon">{{ {'Badminton':'🏸','Football':'⚽','Basketball':'🏀','Tennis':'🎾','Cricket':'🏏'}.get(c.sport, '🏅') }}</div>
+    <div class="result-main"><span class="venue-location">📍 {{ c.city }}</span><h3>{{ c.venue_name }}</h3><p>{{ c.sport }} court · Court #{{ c.court_id }}</p></div>
+    <div class="result-price"><b>{{ c.price_per_hour|money }}</b><small>per hour</small></div>
+    <a class="btn btn-primary" href="{{ url_for('book', court_id=c.court_id) }}">Book slot →</a>
+  </article>
+{% else %}
+  <div class="empty-state"><span>🔎</span><h3>No courts match those filters</h3><p>Try another city or sport, or check again later.</p><a class="btn btn-primary" href="{{ url_for('venues') }}">See all courts</a></div>
+{% endfor %}
+</div>
+{% endblock %}
